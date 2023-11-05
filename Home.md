@@ -2,7 +2,7 @@
 
 ## SITL Types
 
-- Gazebo SITL
+- [Gazebo SITL](https://github.com/kestr31/PX4-SITL-Runner/wiki/Gazebo-SITL)
 - Gazebo Classic SITL
 - AirSim SITL
 - Gazebo-AirSim SITL
