@@ -2,10 +2,10 @@
 
 ## SITL Types
 
-- [Gazebo SITL](https://github.com/kestr31/PX4-SITL-Runner/wiki/Gazebo-SITL)
-- [Gazebo Classic SITL](https://github.com/kestr31/PX4-SITL-Runner/wiki/Gazebo-Classsic-SITL)
 - [AirSim SITL](https://github.com/kestr31/PX4-SITL-Runner/wiki/AirSim-SITL)
+- [Gazebo Classic SITL](https://github.com/kestr31/PX4-SITL-Runner/wiki/Gazebo-Classsic-SITL)
 - [Gazebo Classic-AirSim SITL](https://github.com/kestr31/PX4-SITL-Runner/wiki/Gazebo-Classic-%E2%80%90-AirSim-SITL#sitl-architecture)
+- [Gazebo SITL](https://github.com/kestr31/PX4-SITL-Runner/wiki/Gazebo-SITL)
 
 ## ROS2 Integration
 
