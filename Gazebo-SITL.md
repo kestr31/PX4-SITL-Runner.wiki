@@ -19,8 +19,8 @@ graph TD
 
     PX4-- Gz Msg --->SIM
 
-    SIM-. ROS2 Topic ..->ROS2-BUS
-    ROS2-BUS-. ROS2 Topic ..->SIM
+    SIM-- ROS2 Topic --->ROS2-BUS
+    ROS2-BUS-- ROS2 Topic --->SIM
     PX4-- ROS2 Topic --->ROS2-uXRCE
     ROS2-uXRCE-- uORB Msg --->PX4
 
