@@ -42,7 +42,7 @@ ros2genmsg("/<THE>/<ABSOLUTE>/<PATH>/<TO>/ros_ws/src")
 
 - MATLAB will build the message definition and import it.
 
-## Subscript/Publish ROS2 topics on Simulink
+## Subscribe/Publish ROS2 topics on Simulink
 
 - Run Simulink and create `ROS2 Subscribe` block.
 - Double click and select `Configure ROS2 Domain ID and ROS Middleware (RMW)`
