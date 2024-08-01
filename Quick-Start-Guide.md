@@ -85,7 +85,7 @@ mv ~/Documents/A4VAI-SITL/AirSim/AirSimNH ~/Documents/A4VAI-SITL/AirSim/binary
 wget https://raw.githubusercontent.com/kestr31/AirSim-PX4-Container/main/models/SimpleFlight.json -O ~/Documents/A4VAI-SITL/AirSim/settings.json
 ```
 
-## 5. Running the Simulator.
+## 5. Running the Simulator
 
 - You are ready to go. Allow container to attach to your display.
 - Then, run the simulation using the script. The script will automatically download required docker images.
