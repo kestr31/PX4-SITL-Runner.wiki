@@ -1,6 +1,6 @@
 > This document is written for Ubuntu 22.04 LTS. Certain commands may vary if you use ohter Linux distributions.
 
-## 1. Prerequisites
+## 1. Requirements
 
 - `PX4-SITL-Runner` required following system requirements to be run properly.
 
@@ -12,14 +12,14 @@
 - Network Connection (For downloading external resources)
 - Desktop Environment (=Physical Display or Equivalent)
 
-## 1.2. Software Prerequisites
+## 1.2. Software Requirements
 
 - `sudo` permission
 - Docker & Docker Compsoe
 - Nvidia Proprietary Driver
 - Nvidia Container Toolkit
 
-# 2. Prerequisites Setup
+# 2. Requirements Setup
 
 ## 2.1. Docker Installation
 
