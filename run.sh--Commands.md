@@ -1,4 +1,4 @@
-## 1. Usage
+## 1. Basic Usage
 
 ```bash
 scripts/run.sh <type> <argument(s)>
@@ -19,9 +19,9 @@ scripts/run.sh <type> <argument(s)>
 | 5   | `airsim`                     | Deploy Airsim Container                              | `airsim-binary`  | Only deploy one container            |
 | 6   | `ros2`                       | Deploy ROS2 Container                                | `ros2-env`       | Only deploy one container            |
 
-### 2.1. Arguments: `gazebo-classic-sitl`
+## 3. Arguments: `gazebo-classic-sitl`
 
-```
+```bash
 scripts/run.sh gazebo-classic-sitl <argument(s)>
 ```
 
@@ -37,9 +37,9 @@ scripts/run.sh gazebo-classic-sitl <argument(s)>
 | 2   | `debug`                      | Run PX4 - Gazebo-Classic SITL Containers in debug mdoe   | Available second argument(s):<br/>`px4`<br/>`gazebo-classic`<br/>`ros2`<br/>`qgc` |
 | 3   | `stop`                       | Remove deployed PX4 - Gazebo-Classic SITL Containers     | -                                    |
 
-### 2.2. Arguments: `gazebo-classic-airsim-sitl`
+## 4. Arguments: `gazebo-classic-airsim-sitl`
 
-```
+```bash
 scripts/run.sh gazebo-classic-airsim-sitl <argument(s)>
 ```
 
@@ -54,3 +54,42 @@ scripts/run.sh gazebo-classic-airsim-sitl <argument(s)>
 | 1   | `run`                        | Run PX4 - Gazebo-Classic - AirSim SITL Containers                 | -                           |
 | 2   | `debug`                      | Run PX4 - Gazebo-Classic - AirSIm SITL Containers in debug mdoe   | Available second argument(s):<br/>`px4`<br/>`gazebo-classic`<br/>`airsim`<br/>`ros2`<br/>`qgc` |
 | 3   | `stop`                       | Remove deployed PX4 - Gazebo-Classic - AirSim SITL Containers     | -                           |
+
+## 5. Arguments: `px4`
+
+```bash
+scripts/run.sh px4 <argument(s)>
+```
+
+- The argument is related to the PX4-Autopilot.
+- You can do source control of PX4-Autoilot codes and can also develop PX4-Autopilot related components.
+- You can also perform PX4 - Gazebo-Classic SITL in the container.
+  - PX4 - Gazebo-Classic SITL perfomred in this container runs in "attached" mode.
+  - That is, PX4-Autopilot and Gazebo-Classic runs simulatenouslt in one container unlike the case of `type` `gazebo-classic-sitl`.
+
+| No. | Argument                         | Definition                                                        | Misc.                          |
+| :-: | :-                               | :-                                                                | :-                             |
+| 1   | `debug`                          | Run PX4-Autopilot container in debug mode            | `sleep infinity`                            |
+| 2   | `stop`                           | Remove PX4-Autopilot container                       | -                                           |
+| 3   | `clone`                          | Clone PX4-Autopilot from the repository              | Clones `v1.14.3` by default                 |
+| 4   | `build`                          | Build PX4-Autopilot with Gazebo-Classic SITL plugins | `make px4_sitl gazebo-classic` (Build only) |
+| 5   | `clean`                          | Clean PX4-Autopilot builds                           | `make distclean`                            |
+| 6   | `sitl-gazebo-classic-standalone` | Run PX4 - Gazebo-Classic - SITL                      | `make px4_sitl gazebo-classic`              |
+
+## 6. Arguments: `gazebo-classic`
+
+```bash
+scripts/run.sh gazebo-classic <argument(s)>
+```
+
+- The argument is related to the Gazebo-Classic.
+- You can develop Gazebo-Classic worlds and `.sdf` models in this continaer.
+- You can also run Gazebo-Classic part of the PX4-Autopilot - Gazebo SITL simulation separetely.
+
+| No. | Argument                     | Definition                                                                     | Misc.                    |
+| :-: | :-                           | :-                                                                             | :-                       |
+| 1   | `debug`                      | Run Gazebo-Classic container in debug mode                                     | `sleep infinity`         |
+| 2   | `stop`                       | Remove deployed Gazebo-Classic container                                       | -                        |
+| 3   | `sitl-px4`                   | Run Gazebo-Classic container in Gazebo-Classic part of the PX4 SITL simulation | `sitl_run.sh` (modified) |
+
+## 7. Arguments: `airsim`
