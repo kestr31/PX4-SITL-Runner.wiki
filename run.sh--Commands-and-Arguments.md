@@ -12,8 +12,8 @@ scripts/run.sh <type> <argument(s)>
 
 | No. | Type                         | Definition                                           | Compose Services | Misc.                                |
 | :-: | :-                           | :-                                                   | :-               | :-                                   |
-| 1   | `gazebo-classic-sitl`        | Deploy PX4 - Gazebo-Classic SITL Containers          | `px4-env`<br/>`gz-sim`<br/>`ros2-env`<br/>`qgc-app` | SITL |
-| 2   | `gazebo-classic-airsim-sitl` | Deploy PX4 - Gazebo-Classic - AirSim SITL Containers | `px4-env`<br/>`gz-sim-airsim`<br/>`airsim-binary`<br/>`ros2-env-airsim`<br/>`qgc-app` | SITL |
+| 1   | `gazebo-classic-sitl`        | Deploy PX4 - Gazebo-Classic SITL simulation Containers          | `px4-env`<br/>`gz-sim`<br/>`ros2-env`<br/>`qgc-app` | SITL Simulation |
+| 2   | `gazebo-classic-airsim-sitl` | Deploy PX4 - Gazebo-Classic - AirSim SITL simulation Containers | `px4-env`<br/>`gz-sim-airsim`<br/>`airsim-binary`<br/>`ros2-env-airsim`<br/>`qgc-app` | SITL Simulation |
 | 3   | `px4`                        | Deploy PX4-Autopilot Container                       | `px4-env`        | Only deploy one container            |
 | 4   | `gazebo-classic`             | Deploy Gazebo-Classic Container                      | `gz-sim`         | Only deploy one container            |
 | 5   | `airsim`                     | Deploy Airsim Container                              | `airsim-binary`  | Only deploy one container            |
@@ -25,7 +25,7 @@ scripts/run.sh <type> <argument(s)>
 scripts/run.sh gazebo-classic-sitl <argument(s)>
 ```
 
-- The argument is related to the PX4 - Gazebo-Classic SITL.
+- The argument is related to the PX4 - Gazebo-Classic SITL simulation.
 - You can selectively set specific containers to debug mode.
 - Examples:
   - Set only QGroundControl in debug mode: `scripts/run.sh gazebo-classic-sitl debug qgc`
@@ -33,9 +33,9 @@ scripts/run.sh gazebo-classic-sitl <argument(s)>
 
 | No. | Argument                     | Definition                                               | Misc.                                |
 | :-: | :-                           | :-                                                       | :-                                   |
-| 1   | `run`                        | Run PX4 - Gazebo-Classic SITL Containers                 | -                                    |
-| 2   | `debug`                      | Run PX4 - Gazebo-Classic SITL Containers in debug mdoe   | Available second argument(s):<br/>`px4`<br/>`gazebo-classic`<br/>`ros2`<br/>`qgc` |
-| 3   | `stop`                       | Remove deployed PX4 - Gazebo-Classic SITL Containers     | -                                    |
+| 1   | `run`                        | Run PX4 - Gazebo-Classic SITL simulation Containers                 | -                                    |
+| 2   | `debug`                      | Run PX4 - Gazebo-Classic SITL simulation Containers in debug mdoe   | Available second argument(s):<br/>`px4`<br/>`gazebo-classic`<br/>`ros2`<br/>`qgc` |
+| 3   | `stop`                       | Remove deployed PX4 - Gazebo-Classic SITL simulation Containers     | -                                    |
 
 ## 4. Arguments: `gazebo-classic-airsim-sitl`
 
@@ -43,7 +43,7 @@ scripts/run.sh gazebo-classic-sitl <argument(s)>
 scripts/run.sh gazebo-classic-airsim-sitl <argument(s)>
 ```
 
-- The argument is related to the PX4 - Gazebo-Classic - AirSim SITL.
+- The argument is related to the PX4 - Gazebo-Classic - AirSim SITL Simulation.
 - You can selectively set specific containers to debug mode.
 - Examples:
   - Set only QGroundControl in debug mode: `scripts/run.sh gazebo-classic-airsim-sitl debug qgc`
@@ -63,8 +63,8 @@ scripts/run.sh px4 <argument(s)>
 
 - The argument is related to the PX4-Autopilot.
 - You can do source control of PX4-Autoilot codes and can also develop PX4-Autopilot related components.
-- You can also perform PX4 - Gazebo-Classic SITL in the container.
-  - PX4 - Gazebo-Classic SITL perfomred in this container runs in "attached" mode.
+- You can also perform PX4 - Gazebo-Classic SITL simulation in the container.
+  - PX4 - Gazebo-Classic SITL simulation perfomred in this container runs in "attached" mode.
   - That is, PX4-Autopilot and Gazebo-Classic runs simulatenouslt in one container unlike the case of `type` `gazebo-classic-sitl`.
 
 | No. | Argument                         | Definition                                                        | Misc.                          |
@@ -72,9 +72,9 @@ scripts/run.sh px4 <argument(s)>
 | 1   | `debug`                          | Run PX4-Autopilot container in debug mode            | `sleep infinity`                            |
 | 2   | `stop`                           | Remove PX4-Autopilot container                       | -                                           |
 | 3   | `clone`                          | Clone PX4-Autopilot from the repository              | Clones `v1.14.3` by default                 |
-| 4   | `build`                          | Build PX4-Autopilot with Gazebo-Classic SITL plugins | `make px4_sitl gazebo-classic` (Build only) |
+| 4   | `build`                          | Build PX4-Autopilot with Gazebo-Classic SITL simulation plugins | `make px4_sitl gazebo-classic` (Build only) |
 | 5   | `clean`                          | Clean PX4-Autopilot builds                           | `make distclean`                            |
-| 6   | `sitl-gazebo-classic-standalone` | Run PX4 - Gazebo-Classic - SITL                      | `make px4_sitl gazebo-classic`              |
+| 6   | `sitl-gazebo-classic-standalone` | Run PX4 - Gazebo-Classic - SITL simulation                     | `make px4_sitl gazebo-classic`              |
 
 ## 6. Arguments: `gazebo-classic`
 
