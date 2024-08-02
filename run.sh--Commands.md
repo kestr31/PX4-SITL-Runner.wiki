@@ -93,3 +93,59 @@ scripts/run.sh gazebo-classic <argument(s)>
 | 3   | `sitl-px4`                   | Run Gazebo-Classic container in Gazebo-Classic part of the PX4 SITL simulation | `sitl_run.sh` (modified) |
 
 ## 7. Arguments: `airsim`
+
+```bash
+scripts/run.sh airsim <argument(s)>
+```
+
+- The argument is related to the AirSim.
+- You can test AirSim Unreal binaries and develop AirSim API-related codes in this container.
+- `airsim` continaer supports run of custom script placed at AirSim container workspace.
+  - For example, if you place your customized script `test.sh` under `scripts` directory of AirSim container workspace...
+    - AirSim container workspace default: `~/Documents/A4VAI-SITL/AirSim`
+    - Command: `scripts/run.sh airsim test.sh`
+
+| No. | Argument                     | Definition                                                                     | Misc.                    |
+| :-: | :-                           | :-                                                                             | :-                       |
+| 1   | `debug` | Run AirSim container in debug mode                                          | `sleep infinity`                                     |
+| 2   | `stop`  | Remove deployed AirSim container                                            | -                                                    |
+| 3   | `auto`  | Automatically run AirSim Unreal binary placed at AirSim container workspace | Name of the Unreal binary directory must be `binary` |
+| 4   | `*.sh`  | Run custom script placed at `scripts` of AirSim container workspace         | The script must run in bash ad must be executable.   |
+
+## 8. Arguments: `ros2`
+
+```bash
+scripts/run.sh ros2 <argument(s)>
+```
+
+- The argument is related to the ROS2 Galactic.
+- You can build ROS2 packages and receive ROS2 topics using this container.
+- You can build packages placed under all ROS2 workspaces or packages placed under specific ROS2 workspace(s).
+  - For example, if you build ROS2 packages placed under ROS2 workspace `ros_ws_1` and `ros_ws_3` at ROS2 container workspace...
+    - ROS2 container workspace default: `~/Documents/A4VAI-SITL/ROS2`
+    - Command: `scripts/run.sh ros2 build ros_ws_1 ros_ws_3`
+- `ros2` continaer supports run of custom script placed at ROS2 container workspace.
+  - For example, if you place your customized script `test.sh` under `scripts` directory of ROS2 container workspace...
+    - Command: `scripts/run.sh ros2 test.sh`
+
+| No. | Argument                     | Definition                                                                     | Misc.                       |
+| :-: | :-                           | :-                                                                             | :-                          |
+| 1   | `debug` | Run ROS2 container in debug mode                                          | `sleep infinity`                                      |
+| 2   | `stop`  | Remove deployed ROS2 container                                            | -                                                     |
+| 3   | `build` | Build ROS2 packages placed under ROS2 workspace(s) | Available second argument(s):<br/>target ros2 workspaces to perform build(s) |
+| 4   | `*.sh`  | Run custom script placed at `scripts` of ROS2 container workspace         | The script must run in bash ad must be executable.    |
+
+## 9. Arguments: `qgc`
+
+```bash
+scripts/run.sh qgc <argument(s)>
+```
+
+- The argument is related to the QGroundControl.
+- You can run packaged QGroundControl in this container.
+
+| No. | Argument | Definition                                 | Misc.                                                |
+| :-: | :-       | :-                                         | :-                                                   |
+| 1   | `debug`  | Run QGroundControl container in debug mode | `sleep infinity`                                     |
+| 2   | `stop`   | Remove deployed QGroundControl container   | -                                                    |
+| 3   | `run`    | Run QGroundControl                         | Name of the Unreal binary directory must be `binary` |
