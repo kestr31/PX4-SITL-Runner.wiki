@@ -1,5 +1,3 @@
-# Container-Based PX4-Autopilot Software-In-The-Loop Simulation Documentations
-
 ## Initial Setup and Basic Usage
 
 - [Requirements Setup](https://github.com/kestr31/PX4-SITL-Runner/wiki/Requirements-Setup)
