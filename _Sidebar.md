@@ -21,7 +21,7 @@
 
 - [초기환경 구성](https://github.com/kestr31/PX4-SITL-Runner/wiki/%EC%B4%88%EA%B8%B0%ED%99%98%EA%B2%BD-%EA%B5%AC%EC%84%B1)
 - [퀵 스타트 가이드](https://github.com/kestr31/PX4-SITL-Runner/wiki/%ED%80%B5-%EC%8A%A4%ED%83%80%ED%8A%B8-%EA%B0%80%EC%9D%B4%EB%93%9C)
-- [run.sh 명령어 및 입력 인수](https://github.com/kestr31/PX4-SITL-Runner/wiki/run.sh-%EB%AA%85%EB%A0%B9%EC%96%B4-%EB%B0%8F-%EC%9E%85%EB%A0%A5-
+- [run.sh 명령어 및 입력 인수](https://github.com/kestr31/PX4-SITL-Runner/wiki/run.sh-%EB%AA%85%EB%A0%B9%EC%96%B4-%EB%B0%8F-%EC%9E%85%EB%A0%A5-%EC%9D%B8%EC%88%98)
 
 ## SITL 시뮬레이션 구성도
 
