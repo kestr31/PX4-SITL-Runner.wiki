@@ -88,7 +88,6 @@ unzip ~/Documents/A4VAI-SITL/AirSim/AirSimNH.zip -d ~/Documents/A4VAI-SITL/AirSi
 mv ~/Documents/A4VAI-SITL/AirSim/AirSimNH/LinuxNoEditor/* ~/Documents/A4VAI-SITL/AirSim/AirSimNH
 rm -rf ~/Documents/A4VAI-SITL/AirSim/AirSimNH/LinuxNoEditor
 mv ~/Documents/A4VAI-SITL/AirSim/AirSimNH ~/Documents/A4VAI-SITL/AirSim/binary
-rm -rf ~/Documents/A4VAI-SITL/AirSim/AirSimNH.zip
 ```
 
 - Then, download and place the sample `settings.json` file.
