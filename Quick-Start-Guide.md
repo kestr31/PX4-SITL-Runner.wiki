@@ -58,7 +58,7 @@ cd ~/PX4-SITL-Runner
 wget https://github.com/kestr31/PX4-SITL-Runner/releases/download/Resources/airsim.tar.gz -O ~/Documents/A4VAI-SITL/ROS2/airsim.tar.gz
 wget https://github.com/kestr31/PX4-SITL-Runner/releases/download/Resources/px4_ros.tar.gz -O ~/Documents/A4VAI-SITL/ROS2/px4_ros.tar.gz
 tar -zxvf ~/Documents/A4VAI-SITL/ROS2/airsim.tar.gz -C ~/Documents/A4VAI-SITL/ROS2
-tar -zxvf ~/Documents/A4VAI-SITL/ROS2/px4_ros.tar.gz  -C ~/Documents/A4VAI-SITL/ROS2
+tar -zxvf ~/Documents/A4VAI-SITL/ROS2/px4_ros.tar.gz -C ~/Documents/A4VAI-SITL/ROS2
 ```
 
 ## 4. Placing the `GazeboDrone`
