@@ -55,10 +55,21 @@ cd ~/PX4-SITL-Runner
 - These are prebuilt packages. Therefore, you do not need to build it again.
 
 ```bash
-wget https://github.com/kestr31/PX4-SITL-Runner/releases/download/Resources/airsim.tar.gz -O ~/Documents/A4VAI-SITL/ROS2/ros2_ws/airsim.tar.gz
-wget https://github.com/kestr31/PX4-SITL-Runner/releases/download/Resources/px4_ros.tar.gz -O ~/Documents/A4VAI-SITL/ROS2/ros2_ws/px4_ros.tar.gz
-tar -zxvf ~/Documents/A4VAI-SITL/ROS2/ros2_ws/airsim.tar.gz
-tar -zxvf ~/Documents/A4VAI-SITL/ROS2/ros2_ws/px4_ros.tar.gz
+wget https://github.com/kestr31/PX4-SITL-Runner/releases/download/Resources/airsim.tar.gz -O ~/Documents/A4VAI-SITL/ROS2/airsim.tar.gz
+wget https://github.com/kestr31/PX4-SITL-Runner/releases/download/Resources/px4_ros.tar.gz -O ~/Documents/A4VAI-SITL/ROS2/px4_ros.tar.gz
+tar -zxvf ~/Documents/A4VAI-SITL/ROS2/airsim.tar.gz
+tar -zxvf ~/Documents/A4VAI-SITL/ROS2/px4_ros.tar.gz
+```
+
+## 4. Placing the `GazeboDrone`
+
+- Gazebo Classic - AirSim SITL simultion required a bridge to update states calculated on the Gazebo Classic.
+- The bridge is provided as a prebuilt binary `GazeboDrone` on this repository.
+- Place the binary at the Gazebo Classic container workspace. Then, make is executable.
+
+```bash
+wget https://github.com/kestr31/PX4-SITL-Runner/releases/download/Resources/GazeboDrone -O ~/Documents/A4VAI-SITL/Gazebo-Classic/GazeboDrone
+chmod +x ~/Documents/A4VAI-SITL/Gazebo-Classic/GazeboDrone
 ```
 
 ## 4. Placing the AirSim Binary and `settings.json`
