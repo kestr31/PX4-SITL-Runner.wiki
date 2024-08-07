@@ -72,7 +72,7 @@ wget https://github.com/kestr31/PX4-SITL-Runner/releases/download/Resources/Gaze
 chmod +x ~/Documents/A4VAI-SITL/Gazebo-Classic/GazeboDrone
 ```
 
-## 4. Placing the AirSim Binary and `settings.json`
+## 5. Placing the AirSim Binary and `settings.json`
 
 - Unlike Gazebo-Classic, you have to place World definition("Unreal Binary") and Simulation Definition("Settings") manually.
 - Example Unreal Binaries can be found on [microsoft/AirSim release v1.8.1 - Linux](https://github.com/microsoft/AirSim/releases/tag/v1.8.1)
@@ -96,7 +96,7 @@ mv ~/Documents/A4VAI-SITL/AirSim/AirSimNH ~/Documents/A4VAI-SITL/AirSim/binary
 wget https://raw.githubusercontent.com/kestr31/AirSim-PX4-Container/main/models/SimpleFlight.json -O ~/Documents/A4VAI-SITL/AirSim/settings.json
 ```
 
-## 5. Running the Simulator
+## 6. Running the Simulator
 
 - You are ready to go. Allow container to attach to your display.
 - Then, run the simulation using the script. The script will automatically download required docker images.
