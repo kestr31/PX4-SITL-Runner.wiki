@@ -1,6 +1,6 @@
 ## General
 
-### "Permission" Denied Error
+### "Permission Denied" Error
 
 - This is generaly related to the Linux permission error mainly about:
   - File not having "execution" permission.
