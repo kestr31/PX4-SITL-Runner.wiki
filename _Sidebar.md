@@ -5,6 +5,7 @@
 - [Requirements Setup](https://github.com/kestr31/PX4-SITL-Runner/wiki/Requirements-Setup)
 - [Quick Start Guide](https://github.com/kestr31/PX4-SITL-Runner/wiki/Quick-Start-Guide)
 - [run.sh Commands and Arguments](https://github.com/kestr31/PX4-SITL-Runner/wiki/run.sh-Cmds.-and-Args.)
+- [Troubleshooting](https://github.com/kestr31/PX4-SITL-Runner/wiki/Troubleshooting)
 
 ## 🕸️ SITL Simulation Architecture
 
