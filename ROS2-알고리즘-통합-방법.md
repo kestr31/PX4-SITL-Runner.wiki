@@ -27,6 +27,7 @@ open ~/Documents/A4VAI-SITL/ROS2/ros2_ws/src
 
 ```bash
 cd ~/PX4-SITL-Runner
+
 ./scripts/run.sh ros2 build ros2_ws
 ./scripts/run.sh ros2 stop
 ```
@@ -44,7 +45,8 @@ cd ~/PX4-SITL-Runner
 code ~/PX4-SITL-Runner/scripts/ros2/debug.sh
 ```
 
-- debug.sh에 아래 명령어를 입력합니다.
+- debug.sh의 source ${BASE_DIR}/sourceAll.sh 아래 명령어를 입력합니다.
+
 ```bash
 pip install msgpack-rpc-python 
 pip install airsim
@@ -59,6 +61,7 @@ ros2 run collision_avoidance collision_avoidance &
 ros2 run pub_depth pub_depth &
 ros2 run plotter plot &
 ```
+![image](https://github.com/user-attachments/assets/fee87443-d759-4b11-afd2-4e8d3bc55239)
 
 
 - 아래 명령어를 이용해 시뮬레이션을 시작합니다.
