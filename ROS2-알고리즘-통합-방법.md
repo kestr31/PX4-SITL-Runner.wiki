@@ -48,6 +48,28 @@ code ~/PX4-SITL-Runner/scripts/ros2/debug.sh
 - debug.sh의 source ${BASE_DIR}/sourceAll.sh 아래 명령어를 입력합니다.
 
 ```bash
+
+EchoGreen "[$(basename "$0")] SETTING SOURCE STATEMENT FOR ROS2 WORKSPACE"
+source ${BASE_DIR}/sourceAll.sh
+
+CheckFileExists ${BASE_DIR}/uxrce-dds.sh
+CheckFileExecutable ${BASE_DIR}/uxrce-dds.sh
+
+CheckFileExists ${BASE_DIR}/airsim-bridge.sh
+CheckFileExecutable ${BASE_DIR}/airsim-bridge.sh
+
+# CREATE DIRECTORY FOR LOGS
+CheckDirExists ${WORKSPACE_DIR}/logs create
+rm -rf ${WORKSPACE_DIR}/logs/*
+
+# CREATE LOG FILES
+touch ${WORKSPACE_DIR}/logs/uxrce-dds.log
+touch ${WORKSPACE_DIR}/logs/airsim-bridge.log
+
+# RUN THE SHELL SCRIPTS AND LOG THE OUTPUT
+${BASE_DIR}/uxrce-dds.sh 2>&1 | tee ${WORKSPACE_DIR}/logs/uxrce-dds.log &
+${BASE_DIR}/airsim-bridge.sh 2>&1 | tee ${WORKSPACE_DIR}/logs/airsim-bridge.log &
+
 pip install msgpack-rpc-python 
 pip install airsim
 
