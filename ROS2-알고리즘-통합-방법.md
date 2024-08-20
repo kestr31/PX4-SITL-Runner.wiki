@@ -39,6 +39,28 @@ cd ~/PX4-SITL-Runner
 
 ## 1.3. 시뮬레이션 실행하기
 
+- 아래 명령어로 debug.sh파일을 엽니다.
+```bash
+code ~/PX4-SITL-Runner/scripts/ros2/debug.sh
+```
+
+- debug.sh에 아래 명령어를 입력합니다.
+```bash
+pip install msgpack-rpc-python 
+pip install airsim
+
+mkdir -p /home/user/workspace/ros2/ros2_ws/log/point_mass_6d/datalogfile
+
+ros2 run controller controller &
+ros2 run pathplanning Plan2WP &
+ros2 run pathfollowing node_MPPI_output &
+ros2 run pathfollowing node_att_ctrl &
+ros2 run collision_avoidance collision_avoidance &
+ros2 run pub_depth pub_depth &
+ros2 run plotter plot &
+```
+
+
 - 아래 명령어를 이용해 시뮬레이션을 시작합니다.
 
 ```bash
