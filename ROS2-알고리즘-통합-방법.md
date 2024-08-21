@@ -65,6 +65,13 @@ rm -rf ${WORKSPACE_DIR}/logs/*
 # CREATE LOG FILES
 touch ${WORKSPACE_DIR}/logs/uxrce-dds.log
 touch ${WORKSPACE_DIR}/logs/airsim-bridge.log
+touch ${WORKSPACE_DIR}/logs/controller.log
+touch ${WORKSPACE_DIR}/logs/Plan2WP.log
+touch ${WORKSPACE_DIR}/logs/node_MPPI_output.log
+touch ${WORKSPACE_DIR}/logs/node_att_ctrl.log
+touch ${WORKSPACE_DIR}/logs/collision_avoidance.log
+touch ${WORKSPACE_DIR}/logs/pub_depth.log
+touch ${WORKSPACE_DIR}/logs/plot.log
 
 # RUN THE SHELL SCRIPTS AND LOG THE OUTPUT
 ${BASE_DIR}/uxrce-dds.sh 2>&1 | tee ${WORKSPACE_DIR}/logs/uxrce-dds.log &
@@ -75,13 +82,13 @@ pip install airsim
 
 mkdir -p /home/user/workspace/ros2/ros2_ws/log/point_mass_6d/datalogfile
 
-ros2 run controller controller &
-ros2 run pathplanning Plan2WP &
-ros2 run pathfollowing node_MPPI_output &
-ros2 run pathfollowing node_att_ctrl &
-ros2 run collision_avoidance collision_avoidance &
-ros2 run pub_depth pub_depth &
-ros2 run plotter plot &
+ros2 run controller controller 2>&1 | tee ${WORKSPACE_DIR}/logs/controller.log &
+ros2 run pathplanning Plan2WP 2>&1 | tee ${WORKSPACE_DIR}/logs/Plan2WP.log &
+ros2 run pathfollowing node_MPPI_output 2>&1 | tee ${WORKSPACE_DIR}/logs/node_MPPI_output.log &
+ros2 run pathfollowing node_att_ctrl 2>&1 | tee ${WORKSPACE_DIR}/logs/node_att_ctrl.log &
+ros2 run collision_avoidance collision_avoidance 2>&1 | tee ${WORKSPACE_DIR}/logs/collision_avoidance.log &
+ros2 run pub_depth pub_depth 2>&1 | tee ${WORKSPACE_DIR}/logs/pub_depth.log &
+ros2 run plotter plot 2>&1 | tee ${WORKSPACE_DIR}/logs/plot.log &
 ```
 ![image](https://github.com/user-attachments/assets/fee87443-d759-4b11-afd2-4e8d3bc55239)
 
