@@ -42,7 +42,7 @@ cd ~/PX4-SITL-Runner
 - 통합 환경에서는 각 알고리즘의 unit test을 지원합니다.
 - unit test에서 문제가 없는 코드의 경우 통합환경에 바로 반영해도 문제가 발생하지 않습니다.
 
-## 1.3.1 Path Planning Test
+### 1.3.1 Path Planning Test
 - 아래 명령어로 path planning unit test를 실행합니다.
 ```bash
 cd ~/PX4-SITL-Runner
@@ -66,7 +66,7 @@ cd ~/PX4-SITL-Runner
 > self.goal_point = [950.0, 15.0, 950.0]
 > ```
 
-## 1.3.2 Path Following Test
+### 1.3.2 Path Following Test
 
 - 아래 명령어로 path fowlling unit test를 실행합니다.
 ```bash
@@ -92,11 +92,11 @@ cd ~/PX4-SITL-Runner
 > self.waypoint_z = [12.0, 20.0, 38.0, 103.0, 109.0, 68.0, 151.0, 84.0, 20.0, 35.0]
 > ```
 
-## 1.3.3 Collision Avoidance Test
+### 1.3.3 Collision Avoidance Test
 
 - TBD
 
-### 1.3.1. 디버깅
+## 1.4 디버깅
 
 > [!INFO]
 - ~/Documents/A4VAI-SITL/ROS2/logs 폴더에 각 노드의 실행 결과가 나타납니다. 에러는 각 노드 파일에서 확인할 수 있습니다.
