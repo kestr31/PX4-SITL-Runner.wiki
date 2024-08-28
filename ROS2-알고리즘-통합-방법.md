@@ -38,80 +38,70 @@ cd ~/PX4-SITL-Runner
 > ./scripts/run.sh ros2 build 로 빌드를 하면 안됩니다. airsim 등 다른 ROS2 패키지와 같이 빌드가 되어 이경우엔 Quick Start Guide를 다시 실행하십시오.
 
 
-## 1.3. 시뮬레이션 실행하기
+## 1.3. 알고리즘 Unit Test
+- 통합 환경에서는 각 알고리즘의 unit test을 지원합니다.
+- unit test에서 문제가 없는 코드의 경우 통합환경에 바로 반영해도 문제가 발생하지 않습니다.
 
-- 아래 명령어로 debug.sh파일을 엽니다.
-```bash
-code ~/PX4-SITL-Runner/scripts/ros2/debug.sh
-```
-
-- debug.sh의 source ${BASE_DIR}/sourceAll.sh 아래 명령어를 입력합니다.
-
-```bash
-
-EchoGreen "[$(basename "$0")] SETTING SOURCE STATEMENT FOR ROS2 WORKSPACE"
-source ${BASE_DIR}/sourceAll.sh
-
-CheckFileExists ${BASE_DIR}/uxrce-dds.sh
-CheckFileExecutable ${BASE_DIR}/uxrce-dds.sh
-
-CheckFileExists ${BASE_DIR}/airsim-bridge.sh
-CheckFileExecutable ${BASE_DIR}/airsim-bridge.sh
-
-# CREATE DIRECTORY FOR LOGS
-CheckDirExists ${WORKSPACE_DIR}/logs create
-rm -rf ${WORKSPACE_DIR}/logs/*
-
-# CREATE LOG FILES
-touch ${WORKSPACE_DIR}/logs/uxrce-dds.log
-touch ${WORKSPACE_DIR}/logs/airsim-bridge.log
-touch ${WORKSPACE_DIR}/logs/controller.log
-touch ${WORKSPACE_DIR}/logs/Plan2WP.log
-touch ${WORKSPACE_DIR}/logs/node_MPPI_output.log
-touch ${WORKSPACE_DIR}/logs/node_att_ctrl.log
-touch ${WORKSPACE_DIR}/logs/collision_avoidance.log
-touch ${WORKSPACE_DIR}/logs/pub_depth.log
-touch ${WORKSPACE_DIR}/logs/plot.log
-
-# RUN THE SHELL SCRIPTS AND LOG THE OUTPUT
-${BASE_DIR}/uxrce-dds.sh 2>&1 | tee ${WORKSPACE_DIR}/logs/uxrce-dds.log &
-${BASE_DIR}/airsim-bridge.sh 2>&1 | tee ${WORKSPACE_DIR}/logs/airsim-bridge.log &
-
-pip install msgpack-rpc-python 
-pip install airsim
-
-mkdir -p /home/user/workspace/ros2/ros2_ws/log/point_mass_6d/datalogfile
-
-ros2 run controller controller 2>&1 | tee ${WORKSPACE_DIR}/logs/controller.log &
-ros2 run pathplanning Plan2WP 2>&1 | tee ${WORKSPACE_DIR}/logs/Plan2WP.log &
-ros2 run pathfollowing node_MPPI_output 2>&1 | tee ${WORKSPACE_DIR}/logs/node_MPPI_output.log &
-ros2 run pathfollowing node_att_ctrl 2>&1 | tee ${WORKSPACE_DIR}/logs/node_att_ctrl.log &
-ros2 run collision_avoidance collision_avoidance 2>&1 | tee ${WORKSPACE_DIR}/logs/collision_avoidance.log &
-ros2 run pub_depth pub_depth 2>&1 | tee ${WORKSPACE_DIR}/logs/pub_depth.log &
-ros2 run plotter plot 2>&1 | tee ${WORKSPACE_DIR}/logs/plot.log &
-```
-![image](https://github.com/user-attachments/assets/fee87443-d759-4b11-afd2-4e8d3bc55239)
-
-
-- 아래 명령어를 이용해 시뮬레이션을 시작합니다.
-
-```bash
-# xhost +는 매 재부팅 시마다 한 번씩만 실행해주시면 됩니다.
-xhost +
-cd ~/PX4-SITL-Runner
-./scripts/run.sh gazebo-classic-airsim-sitl debug ros2
-```
-
-- 시뮬레이션 종료는 아래 명령어로 가능합니다.
-
+## 1.3.1 Path Planning Test
+- 아래 명령어로 path planning unit test를 실행합니다.
 ```bash
 cd ~/PX4-SITL-Runner
+./scripts/run.sh gazebo-classic-airsim-sitl test path-planning
+```
+- 종료 시 아래 명령어로 알고리즘 unit test를 종료합니다.
+```bash
 ./scripts/run.sh gazebo-classic-airsim-sitl stop
 ```
-> [!WARNING]
-> 터미널에서 오류가 발생하는지 확인하세요. 오류 발생 시 아래 1.3.1. 디버깅 를 참고하세요.
+
+> [!NOTE]
+> - 시작지점과 도착지점을 바꾸고 싶은 경우 algorithm_test의 path_planning_test.py에서 코드를 수정합니다.
+> - 아래 명령어로 path_planning_test.py파일을 엽니다.
+> ```bash
+> code ~/Documents/A4VAI-SITL/ROS2/ros2_ws/src/algorithm_test/algorithm_test/path_planning_test.py
+> ```
+> - path_following_test.py의 26, 27번째 줄의 self.start_point와 self.goal_point를 수정 후 저장합니다.
+> ```python
+> # set start and goal point
+> self.start_point = [0.0, 5.0, 0.0]
+> self.goal_point = [950.0, 15.0, 950.0]
+> ```
+
+## 1.3.2 Path Following Test
+
+- 아래 명령어로 path fowlling unit test를 실행합니다.
+```bash
+cd ~/PX4-SITL-Runner
+./scripts/run.sh gazebo-classic-airsim-sitl test path-fowlling
+```
+- 종료 시 아래 명령어로 알고리즘 unit test를 종료합니다.
+```bash
+./scripts/run.sh gazebo-classic-airsim-sitl stop
+```
+
+> [!NOTE]
+> Wapoint를 바꾸고 싶은 경우 algorithm_test의 path_following_test.py에서 코드를 수정합니다.
+> 아래 명령어로 path_following_test.py파일을 엽니다.
+> ```bash
+> code ~/Documents/A4VAI-SITL/ROS2/ros2_ws/src/algorithm_test/algorithm_test/path_following_test.py
+> ```
+> path_following_test.py의 26, 27, 28번째 줄의 self.waypoint_x와 self.waypoint_y, waypoint_z를 수정 후 저장합니다.
+> ```python
+> # set waypoint
+> self.waypoint_x = [0.0, 72.28235294117647, 216.8470588235294, 349.36470588235295, 313.22352941176473, 445.74117647058824, ...
+> self.waypoint_y = [0.0, 0.0, 48.188235294117646, 180.70588235294116, 481.88235294117646, 614.4, 746.9176470588235, ...
+> self.waypoint_z = [12.0, 20.0, 38.0, 103.0, 109.0, 68.0, 151.0, 84.0, 20.0, 35.0]
+> ```
+
+## 1.3.3 Collision Avoidance Test
+
+- TBD
 
 ### 1.3.1. 디버깅
+
+> [!INFO]
+- ~/Documents/A4VAI-SITL/ROS2/logs 폴더에 각 노드의 실행 결과가 나타납니다. 에러는 각 노드 파일에서 확인할 수 있습니다.
+> [!WARNING]
+> - print는 출력이 안되는 버그가 있습니다. 가능한 self.get_logger().info("내용")를 사용하세요.
 
 - 디버깅 방법
 > - 기본적으로 디버깅은 debug.sh shell script를 수정함으로써 수행됩니다.
@@ -194,3 +184,22 @@ cd ~/PX4-SITL-Runner
 ```
 
 ![image](https://github.com/user-attachments/assets/0c453d01-c2bb-4e0e-af00-de40a8aabebe)
+
+
+
+## 2.1 Integrated Test
+
+- 아래 명령어를 이용해 시뮬레이션을 시작합니다.
+
+```bash
+# xhost +는 매 재부팅 시마다 한 번씩만 실행해주시면 됩니다.
+xhost +
+cd ~/PX4-SITL-Runner
+./scripts/run.sh gazebo-classic-airsim-sitl run
+```
+- 시뮬레이션 종료는 아래 명령어로 가능합니다.
+
+```bash
+cd ~/PX4-SITL-Runner
+./scripts/run.sh gazebo-classic-airsim-sitl stop
+```
