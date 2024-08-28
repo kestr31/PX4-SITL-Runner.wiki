@@ -99,7 +99,7 @@ cd ~/PX4-SITL-Runner
 ## 1.4 디버깅
 
 > [!NOTE]
-- ~/Documents/A4VAI-SITL/ROS2/logs 폴더에 각 노드의 실행 결과가 나타납니다. 에러는 각 노드 파일에서 확인할 수 있습니다.
+>-  ~/Documents/A4VAI-SITL/ROS2/logs 폴더에 각 노드의 실행 결과가 나타납니다. 에러는 각 노드 파일에서 확인할 수 있습니다.
 > [!WARNING]
 > - print는 출력이 안되는 버그가 있습니다. 가능한 self.get_logger().info("내용")를 사용하세요.
 
