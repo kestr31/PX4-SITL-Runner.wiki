@@ -49,7 +49,7 @@ cd ~/PX4-SITL-Runner
 ./scripts/run.sh ros2 stop
 ```
 
-### 3.2. Necessary ROS2 Package Download
+### 3.2. Necessary ROS2 Package Downloads
 
 - Download necessary ROS2 Packages to retreive/send msgs to PX4-Autopilot(uXRCE-DDS Agent) and AirSim(AirSim ROS2 Bridge).
 - These are prebuilt packages. Therefore, you do not need to build it again.
@@ -59,6 +59,7 @@ wget https://github.com/kestr31/PX4-SITL-Runner/releases/download/Resources/airs
 wget https://github.com/kestr31/PX4-SITL-Runner/releases/download/Resources/px4_ros.tar.gz -O ~/Documents/A4VAI-SITL/ROS2/px4_ros.tar.gz
 tar -zxvf ~/Documents/A4VAI-SITL/ROS2/airsim.tar.gz -C ~/Documents/A4VAI-SITL/ROS2
 tar -zxvf ~/Documents/A4VAI-SITL/ROS2/px4_ros.tar.gz -C ~/Documents/A4VAI-SITL/ROS2
+git clone https://github.com/dheera/rosboard.git -b v1.3.1 ~/Documents/A4VAI-SITL/ROS2/rosboard
 ```
 
 ## 4. Placing the `GazeboDrone`
