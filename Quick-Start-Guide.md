@@ -94,7 +94,7 @@ mv ~/Documents/A4VAI-SITL/AirSim/AirSimNH ~/Documents/A4VAI-SITL/AirSim/binary
 - Then, download and place the sample `settings.json` file.
 
 ```bash
-wget https://raw.githubusercontent.com/kestr31/AirSim-PX4-Container/main/models/SimpleFlight.json -O ~/Documents/A4VAI-SITL/AirSim/settings.json
+wget https://github.com/kestr31/PX4-SITL-Runner/releases/download/Resources/settings.json -O ~/Documents/A4VAI-SITL/AirSim/settings.json
 ```
 
 ## 6. Running the Simulator
