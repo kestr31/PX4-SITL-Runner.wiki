@@ -45,9 +45,12 @@ git clone https://github.com/ros2/common_interfaces.git ~/Documents/A4VAI-SITL/R
 
 ```bash
 cd ~/PX4-SITL-Runner
-./scripts/run.sh ros2 build
+./scripts/run.sh ros2 build ros2_ws
 ./scripts/run.sh ros2 stop
 ```
+
+> [!WARNING] 
+> You must not use `./scripts/run.sh ros2 build` for this step. Since this break other prebuilt packages such as `airsim`, please retry this Quick Start Guide from the beginning.
 
 ### 3.2. Necessary ROS2 Package Downloads
 
