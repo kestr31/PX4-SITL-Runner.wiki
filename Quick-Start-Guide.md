@@ -35,7 +35,7 @@ cd ~/PX4-SITL-Runner
 
 ```bash
 mkdir -p ~/Documents/A4VAI-SITL/ROS2/ros2_ws/src
-git clone https://github.com/JOCIIIII/A4VAI-Algorithms-ROS2.git ~/Documents/A4VAI-SITL/ROS2/ros2_ws/src
+git clone https://github.com/kestr31/A4VAI-Algorithms-ROS2.git ~/Documents/A4VAI-SITL/ROS2/ros2_ws/src
 git clone https://github.com/ros2/common_interfaces.git ~/Documents/A4VAI-SITL/ROS2/ros2_ws/src/common_interfaces -b galactic 
 ```
 
