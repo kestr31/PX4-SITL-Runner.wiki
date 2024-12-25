@@ -36,7 +36,10 @@ cd ~/PX4-SITL-Runner
 ```bash
 mkdir -p ~/Documents/A4VAI-SITL/ROS2/ros2_ws/src
 git clone https://github.com/kestr31/A4VAI-Algorithms-ROS2.git ~/Documents/A4VAI-SITL/ROS2/ros2_ws/src
-git submodule update --init --recursive -C ~/Documents/A4VAI-SITL/ROS2/ros2_ws/src
+git -C ~/Documents/A4VAI-SITL/ROS2/ros2_ws/src submodule update --init --recursive
+mkdir -p ~/Documents/A4VAI-SITL/ROS2/ros2_ws/src/pathplanning/pathplanning/model
+wget https://github.com/Brightestsama/A4VAI-PathPlanning/releases/latest/download/weight.onnx \
+  -O ~/Documents/A4VAI-SITL/ROS2/ros2_ws/src/pathplanning/pathplanning/model/weight.onnx
 ```
 
 > The ROS2 container workspace is set as ``~/Documents/A4VAI-SITL/ROS2` by default.
