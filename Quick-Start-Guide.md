@@ -35,7 +35,7 @@ cd ~/PX4-SITL-Runner
 
 ```bash
 mkdir -p ~/Documents/A4VAI-SITL/ROS2/ros2_ws/src
-git clone https://github.com/kestr31/A4VAI-Algorithms-ROS2.git ~/Documents/A4VAI-SITL/ROS2/ros2_ws/src
+git clone https://github.com/JOCIIIII/A4VAI-Algorithms-ROS2.git ~/Documents/A4VAI-SITL/ROS2/ros2_ws/src
 git -C ~/Documents/A4VAI-SITL/ROS2/ros2_ws/src submodule update --init --recursive
 mkdir -p ~/Documents/A4VAI-SITL/ROS2/ros2_ws/src/pathplanning/pathplanning/model
 wget https://github.com/Brightestsama/A4VAI-PathPlanning/releases/download/sac-v2.0.0/weight.onnx \
