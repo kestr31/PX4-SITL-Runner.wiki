@@ -35,7 +35,7 @@ cd ~/PX4-SITL-Runner
 - download unreal engine binary for path planning and path following integration test
 - and path following and collision avoidance integration test binary
 
-[!warning]
+> [!warning]
 > You need to get the private token from the repository.
 > that token is same with login docker repository.
 
