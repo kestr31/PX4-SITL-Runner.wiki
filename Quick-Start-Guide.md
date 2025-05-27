@@ -66,7 +66,7 @@ mv ~/Documents/A4VAI-SITL/AirSim/demo_world ~/Documents/A4VAI-SITL/AirSim/binary
 # YOU ONLY NEED TO RUN xhost + ONCE EVERY TIME ON YOU REBOOT YOUR COMPUTER
 xhost +
 cd ~/PX4-SITL-Runner
-./scripts/run.sh gazebo-classic-airsim-sitl test path_following
+./scripts/run.sh gazebo-classic-airsim-sitl test path-following
 ```
 - or you can run path planning and path following integration test
 
