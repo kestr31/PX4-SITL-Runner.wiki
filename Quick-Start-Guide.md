@@ -14,7 +14,7 @@ git clone https://github.com/kestr31/PX4-SITL-Runner.git
 ## 2. Pull SITL ROS2 Docker Image
 
 
-- first Read  GitLab Login Manual at the following directory
+- First, Read GitLab Login Manual at the following directory
 > 무인이동체_외부공유/최기영교수님/6차년도/(2025-06-19) GitLab Login Manual 
 
 - you need to login to the registry.
